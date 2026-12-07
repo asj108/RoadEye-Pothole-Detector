@@ -1,0 +1,14 @@
+# ---- Arduino build output ----
+build/
+*.bin
+*.elf
+*.map
+
+# ---- App Inventor build output ----
+*.apk
+
+# ---- OS / editor clutter ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
