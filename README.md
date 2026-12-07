@@ -30,12 +30,18 @@ If the accelerometer isn't found at start-up, the firmware carries on with the L
 ## Hardware
 | Part | Connection |
 |---|---|
-| ESP32-S3 dev board | |
+| ESP32-S3-DevKitC-1 (N8) | |
 | Benewake TF Mini Plus LiDAR | UART1, 115200 baud: LiDAR TX → GPIO 4, LiDAR RX → GPIO 5 |
 | MPU6500 accelerometer (FastIMU library) | I2C: SDA → GPIO 8, SCL → GPIO 9, address `0x68` |
-| Buzzer (and LED) | GPIO 18 |
+| Buzzer and red LED | GPIO 18 |
 
 GPIO 4/5 are used for the LiDAR because, on ESP32-S3 boards with PSRAM, some other pins are taken by the PSRAM.
+
+### PCB
+The parts mount on a custom 2-layer carrier board (about 49 × 92 mm), designed in EasyEDA Pro. The ESP32-S3 dev board, LiDAR and accelerometer plug into it, and it also holds the buzzer, the LED and a power input.
+
+- [`hardware/RoadEye_PCB_Gerber.zip`](hardware/RoadEye_PCB_Gerber.zip): manufacturing files (Gerber and drill). Upload the zip as-is to a PCB maker such as JLCPCB or PCBWay to order the board.
+- [`hardware/RoadEye_schematic.dxf`](hardware/RoadEye_schematic.dxf): the schematic, viewable in any CAD viewer (for example AutoCAD, LibreCAD or an online DXF viewer).
 
 ## Firmware
 [`firmware/RoadEye/RoadEye.ino`](firmware/RoadEye/RoadEye.ino) is the final version. The settings are at the top of the file:
@@ -91,6 +97,7 @@ To open the project, go to [ai2.appinventor.mit.edu](https://ai2.appinventor.mit
 firmware/RoadEye/   final ESP32-S3 firmware
 firmware/history/   earlier versions
 app/                MIT App Inventor project (.aia)
+hardware/           PCB Gerber files and schematic
 docs/               logo
 ```
 
